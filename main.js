@@ -320,7 +320,8 @@
       .fromTo('#word', { opacity: 0, letterSpacing: '0.6em' }, { opacity: 1, letterSpacing: '0.32em', duration: 1.0 }, 2.2)
       .fromTo('#sub', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8 }, 2.45)
       .to([header, '#cue'], { opacity: 1, duration: 0.8 }, 2.6);
-    if (mobile()) intro.timeScale(1.15); // на телефоне чуть быстрее, но в премиальном темпе (проверено аудитом движения)
+    // вступление в живом темпе: на компьютере ≈2,8 с, на телефоне ≈2,6 с (владелец попросил ускорить)
+    intro.timeScale(mobile() ? 1.45 : 1.3);
     // скрипты пришли с опозданием (медленный интернет) — вступление идёт вдвое быстрее, чтобы не заставлять ждать
     if (performance.now() > 3000) intro.timeScale(intro.timeScale() * 2);
     try { if (sessionStorage.getItem('valeri-intro')) intro.timeScale(5); sessionStorage.setItem('valeri-intro', '1'); } catch (e) {}
@@ -386,25 +387,25 @@
 
     // заголовки секций — по строкам, маской снизу; строки считаем, когда до заголовка доходит прокрутка
     $$('[data-split]').forEach((el) => ScrollTrigger.create({
-      trigger: el, start: 'top 88%', once: true,
+      trigger: el, start: 'top 92%', once: true,
       onEnter: () => {
         const split = SplitText.create(el, { type: 'lines', mask: 'lines' });
         gsap.set(split.lines, { yPercent: 110 });
         el.classList.add('is-split');
-        gsap.to(split.lines, { yPercent: 0, duration: 1.1, stagger: 0.08, ease: 'expo.out' });
+        gsap.to(split.lines, { yPercent: 0, duration: 0.7, stagger: 0.05, ease: 'expo.out' });
       }
     }));
     // обычный текст и блоки — целиком, мягко снизу
     ScrollTrigger.batch(reveal, {
-      start: 'top 90%', once: true,
-      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: 'power3.out', overwrite: true })
+      start: 'top 94%', once: true,
+      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, ease: 'power3.out', overwrite: true })
     });
     // фото — шторкой снизу вверх и с лёгким уменьшением
     curtains.forEach((el) => ScrollTrigger.create({
-      trigger: el, start: 'top 85%', once: true,
+      trigger: el, start: 'top 90%', once: true,
       onEnter: () => {
-        gsap.to(el, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.out' });
-        gsap.to($$('img', el), { scale: 1, duration: 1.4, ease: 'expo.out' });
+        gsap.to(el, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.out' });
+        gsap.to($$('img', el), { scale: 1, duration: 0.9, ease: 'expo.out' });
       }
     }));
     // рейтинг: плавный отсчёт от 0 до 5,0
@@ -412,7 +413,7 @@
       const o = { v: 0 };
       ScrollTrigger.create({
         trigger: num, start: 'top 88%', once: true,
-        onEnter: () => gsap.to(o, { v: parseFloat(num.dataset.count), duration: 1.2, ease: 'power3.out', onUpdate: () => { num.textContent = o.v.toFixed(1).replace('.', ','); } })
+        onEnter: () => gsap.to(o, { v: parseFloat(num.dataset.count), duration: 0.8, ease: 'power3.out', onUpdate: () => { num.textContent = o.v.toFixed(1).replace('.', ','); } })
       });
     }
   }
@@ -502,14 +503,14 @@
     if (!motion) return;
     // строки по очереди: линия прорисовывается, затем текст поднимается на 16 px, затем кнопка «Подробнее»
     ScrollTrigger.batch(rows, {
-      start: 'top 90%', once: true,
+      start: 'top 94%', once: true,
       onEnter: (batch) => batch.forEach((row, i) => {
         const btn = $('.price-btn', row);
-        gsap.timeline({ delay: i * 0.08 })
-          .to(row, { '--line': 1, duration: 0.9, ease: 'expo.out' }, 0)
-          .to([$('.price-visual', btn), $('.price-main', btn), $('.price-cost', btn)], { opacity: 1, y: 0, duration: 0.9, stagger: 0.06, ease: 'power3.out' }, 0.18)
-          .to($('.price-more', btn), { opacity: 1, duration: 0.6, ease: 'power2.out' }, 0.4)
-          .call(() => row.classList.add('is-shine'), null, 0.55); // блик по золотой букве значка
+        gsap.timeline({ delay: i * 0.05 })
+          .to(row, { '--line': 1, duration: 0.6, ease: 'expo.out' }, 0)
+          .to([$('.price-visual', btn), $('.price-main', btn), $('.price-cost', btn)], { opacity: 1, y: 0, duration: 0.6, stagger: 0.04, ease: 'power3.out' }, 0.1)
+          .to($('.price-more', btn), { opacity: 1, duration: 0.4, ease: 'power2.out' }, 0.25)
+          .call(() => row.classList.add('is-shine'), null, 0.35); // блик по золотой букве значка
       })
     });
     // «Подсветка»: значок зажигается, когда строка доходит примерно до середины экрана
@@ -539,10 +540,10 @@
     gsap.set(arches, { clipPath: 'inset(100% 0% 0% 0%)' });
     gsap.set($$('img', track), { scale: 1.08 });
     ScrollTrigger.create({
-      trigger: track, start: 'top 85%', once: true,
+      trigger: track, start: 'top 90%', once: true,
       onEnter: () => {
-        gsap.to(arches, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, stagger: 0.08, ease: 'expo.out' });
-        gsap.to($$('img', track), { scale: 1, duration: 1.4, stagger: 0.08, ease: 'expo.out' });
+        gsap.to(arches, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, stagger: 0.05, ease: 'expo.out' });
+        gsap.to($$('img', track), { scale: 1, duration: 0.9, stagger: 0.05, ease: 'expo.out' });
       }
     });
 
@@ -669,7 +670,7 @@
       // контур прорисовывается при появлении секции, как на первом экране
       const len = () => path.getTotalLength();
       gsap.fromTo(path, { strokeDasharray: len, strokeDashoffset: len }, {
-        strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut',
+        strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut',
         scrollTrigger: { trigger: box, start: 'top 75%', once: true }
       });
     }

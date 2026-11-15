@@ -375,8 +375,8 @@ html:not(.js) .kb,html:not(.js) .light{animation:none}
 .pv-in{inset:7px;z-index:1;border-radius:999px 999px 5px 5px;background:radial-gradient(70% 55% at 50% 38%,rgba(255,205,135,.36),rgba(255,205,135,0));transition:opacity .4s var(--ease)}
 .pv-spill{left:-30%;right:-30%;bottom:-14px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,190,110,.45),rgba(240,190,110,0))}
 html.motion .price-row:not(.is-lit) .pv-led,html.motion .price-row:not(.is-lit) .pv-in,html.motion .price-row:not(.is-lit) .pv-spill{opacity:0}
-.price-row.is-lit .pv-led{animation:led-on 1s linear both}
-.price-row.is-lit .pv-in,.price-row.is-lit .pv-spill{animation:led-glow .9s .2s var(--ease) both}
+.price-row.is-lit .pv-led{animation:led-on .7s linear both}
+.price-row.is-lit .pv-in,.price-row.is-lit .pv-spill{animation:led-glow .6s .1s var(--ease) both}
 .price-row.is-flick .pv-led{animation:led-flick .5s linear both}
 .price-row.is-flick .price-cost{animation:cost-flash .9s var(--ease) both}
 @keyframes led-on{0%{opacity:0}6%{opacity:.8}12%{opacity:.1}17%{opacity:.95}25%{opacity:.3}45%,100%{opacity:1}}
@@ -395,7 +395,7 @@ html.motion .price-row:not(.is-lit) .pv-led,html.motion .price-row:not(.is-lit) 
 }
 @keyframes vshine{from{background-position:100% 0}to{background-position:0 0}}
 @keyframes vshine-hover{from{background-position:100% 0}to{background-position:0 0}}
-.price-row.is-shine .price-visual b{animation:vshine 1.3s var(--ease) both}
+.price-row.is-shine .price-visual b{animation:vshine .9s var(--ease) both}
 @media (hover:hover){.price-row:hover .price-visual b{animation:vshine-hover 1.1s var(--ease) both}}
 /* печать «Первая в Беларуси» — медаль: гравированная золотая кайма, тёмный пояс с надписью,
    золотой центр с выдавленной монограммой XV */
