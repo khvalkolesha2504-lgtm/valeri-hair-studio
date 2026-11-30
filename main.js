@@ -497,6 +497,40 @@
     });
   }
 
+  /* ---------- 7б. Процедуры: появление строк и смена картинки у списка ---------- */
+  function initServices() {
+    const rows = $$('.price-row');
+    if (!motion) return;
+    // строки по очереди: линия прорисовывается, затем текст поднимается на 16 px, затем кнопка «Подробнее»
+    ScrollTrigger.batch(rows, {
+      start: 'top 94%', once: true,
+      onEnter: (batch) => batch.forEach((row, i) => {
+        const btn = $('.price-btn', row);
+        gsap.timeline({ delay: i * 0.05 })
+          .to(row, { '--line': 1, duration: 0.6, ease: 'expo.out' }, 0)
+          .to([$('.price-visual', btn), $('.price-main', btn), $('.price-cost', btn)], { opacity: 1, y: 0, duration: 0.6, stagger: 0.04, ease: 'power3.out' }, 0.1)
+          .to($('.price-more', btn), { opacity: 1, duration: 0.4, ease: 'power2.out' }, 0.25)
+          .call(() => row.classList.add('is-shine'), null, 0.35); // блик по золотой букве значка
+      })
+    });
+    // «Подсветка»: значок зажигается, когда строка доходит примерно до середины экрана
+    rows.forEach((row) => {
+      ScrollTrigger.create({ trigger: row, start: 'top 68%', once: true, onEnter: () => row.classList.add('is-lit') });
+      const btn = $('.price-btn', row);
+      // касание или наведение — подсветка коротко мигает, плашка с ценой вспыхивает золотом
+      const flick = () => { row.classList.remove('is-flick'); void row.offsetWidth; row.classList.add('is-flick'); };
+      btn.addEventListener('pointerdown', flick);
+      btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') flick(); });
+      // пятно света за мышкой
+      btn.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = btn.getBoundingClientRect();
+        btn.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        btn.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
   /* ---------- 7в. Студия: на компьютере вертикальная прокрутка двигает ленту по горизонтали ---------- */
   function initStudio() {
     const stage = $('#studioStage'), flow = $('#studioFlow'), track = $('#studioTrack');
@@ -517,8 +551,18 @@
     // по просьбе владельца убрано: страница листается дальше сразу, фото — стрелками и свайпом
   }
 
+  /* ---------- 7г. Запись: фон чуть медленнее прокрутки ---------- */
+  function initContacts() {
+    const img = $('.contacts-bg img');
+    if (!img) return;
+    gsap.fromTo(img, { yPercent: -5, scale: 1.08 }, {
+      yPercent: 5, ease: 'none',
+      scrollTrigger: { trigger: '#contacts', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  }
+
   /* ---------- 8. Процедуры: окно с полным описанием ----------
-     Стоимость приведена по прайсу студии. */
+     Тексты и цены — дословно из текущего сайта (script-base.js). */
   const serviceData = {
     reconstruction: { kicker: 'Комплекс №1', title: 'Восстановление и реконструкция', lead: 'Базовый комплекс глубокого восстановления и питания для сухих, ломких и повреждённых волос. Подходит детям.', groups: [['Если волосы', ['сухие и ломкие', 'повреждены после окрашивания', 'путаются и трудно расчёсываются', 'потеряли блеск и мягкость', 'выглядят тусклыми и безжизненными']], ['Что даёт процедура', ['глубоко восстанавливает структуру волос', 'насыщает аминокислотами, белками и витаминами', 'увлажняет и питает по всей длине', 'делает волосы мягкими, гладкими и послушными']], ['Комплекс включает', ['1. Очищение и подготовка волос', '2. Глубокое восстановление и питание', '3. Закрепление результата и защита']]], price: [['Стоимость', '310 BYN'], ['Длина от 60 см', '+70 BYN'], ['Густота от 10 см', '+70 BYN']], note: 'Подходит детям, обладателям сухих и повреждённых волос, после кератина/ботокса/окрашивания и для поддержания качества волос между процедурами.' },
     biotin: { kicker: 'Комплекс №2', title: 'Биотин', lead: 'Технология восстановления волос для укрепления длины. Подходит детям и кудрявым волосам.', groups: [['Если волосы', ['ломаются по длине', 'повреждены после окрашивания и осветления', 'путаются и сложно расчёсываются', 'стали тонкими и ослабленными', 'не получается отрастить длину']], ['Что даёт процедура', ['укрепляет структуру волос изнутри', 'снижает ломкость и сечение', 'помогает сохранить и отрастить длину', 'повышает прочность и эластичность', 'сохраняет объём без утяжеления', 'делает волосы лёгкими и рассыпчатыми']], ['Активные компоненты', ['биотин B7', 'аминокислоты', 'protein-комплекс', 'гидролизованный коллаген', 'активные восстанавливающие компоненты нового поколения']]], price: [['Стоимость', '340 BYN'], ['Длина от 60 см', '+70 BYN'], ['Густота от 10 см', '+70 BYN']] },
@@ -541,10 +585,10 @@
     $('#modalTitle').textContent = s.title;
     $('#modalLead').textContent = s.lead;
     let html = '';
-    html += `<div class="modal-group"><h3>Стоимость</h3><table class="price-table"><tbody>${s.price.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div>`;
-    if (s.note) html += `<div class="modal-callout">${s.note}</div>`;
     if (s.highlight) html += `<div class="modal-highlight"><span>Первая в Беларуси</span><p>${s.highlight}</p></div>`;
     s.groups.forEach(([title, items]) => { html += `<div class="modal-group"><h3>${title}</h3><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul></div>`; });
+    html += `<div class="modal-group"><h3>Стоимость</h3><table class="price-table"><tbody>${s.price.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div>`;
+    if (s.note) html += `<div class="modal-callout">${s.note}</div>`;
     $('#modalBody').innerHTML = html;
     $('.modal-scroll', modal).scrollTop = 0;
   }
@@ -642,7 +686,7 @@
 
   if (!motion) {
     // режим без анимаций: всё видно сразу, шапка работает на обычной прокрутке
-    if (hasGsap) { gsap.registerPlugin(ScrollTrigger); }
+    if (hasGsap) { gsap.registerPlugin(ScrollTrigger); initServices(); }
     onScrollHeader(scrollY);
     addEventListener('scroll', () => onScrollHeader(scrollY), { passive: true });
     return;
@@ -665,7 +709,9 @@
     // Работу делим на несколько коротких задач, чтобы не подвешивать телефон во время вступления.
     initHeroScroll();
     setTimeout(() => {
+      initServices();
       initStudio();
+      initContacts();
       setTimeout(() => {
         initReveals();
         initAccordions();
