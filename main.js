@@ -517,16 +517,6 @@
     // по просьбе владельца убрано: страница листается дальше сразу, фото — стрелками и свайпом
   }
 
-  /* ---------- 7г. Запись: фон чуть медленнее прокрутки ---------- */
-  function initContacts() {
-    const img = $('.contacts-bg img');
-    if (!img) return;
-    gsap.fromTo(img, { yPercent: -5, scale: 1.08 }, {
-      yPercent: 5, ease: 'none',
-      scrollTrigger: { trigger: '#contacts', start: 'top bottom', end: 'bottom top', scrub: true }
-    });
-  }
-
   /* ---------- 8. Процедуры: окно с полным описанием ----------
      Стоимость приведена по прайсу студии. */
   const serviceData = {
@@ -676,7 +666,6 @@
     initHeroScroll();
     setTimeout(() => {
       initStudio();
-      initContacts();
       setTimeout(() => {
         initReveals();
         initAccordions();
