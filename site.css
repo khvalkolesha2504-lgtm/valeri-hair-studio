@@ -349,6 +349,16 @@ html:not(.js) .kb,html:not(.js) .light{animation:none}
 .price-list{margin-top:8px;border-bottom:1px solid var(--line-strong)}
 @media (min-width:1024px){.price-list{margin-top:clamp(48px,5vw,72px)}}
 .price-row{--line:1;position:relative}
+.price-direct-book{
+  display:flex;align-items:center;justify-content:center;gap:.65rem;
+  min-height:44px;width:max-content;max-width:100%;margin:0 1rem .65rem auto;padding:.38rem .88rem;
+  color:var(--graphite);border:1px solid var(--line-strong);border-radius:8px;
+  font-weight:700;font-size:.89rem;text-decoration:none;transition:background-color .16s ease,border-color .16s ease,transform .16s ease
+}
+.price-direct-book:focus-visible{outline:2px solid var(--graphite);outline-offset:3px}
+@media(hover:hover){.price-direct-book:hover{background:#f0e5d8;border-color:var(--graphite)}}
+.price-direct-book:active{transform:translateY(1px)}
+@media(prefers-reduced-motion:reduce){.price-direct-book{transition:none}.price-direct-book:active{transform:none}}
 /* тонкая линия строки: прорисовывается при появлении, при наведении заливается золотом слева направо */
 .price-row::before,.price-row::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line-strong);transform-origin:left}
 .price-row::before{transform:scaleX(var(--line))}
