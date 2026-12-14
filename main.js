@@ -581,6 +581,8 @@
   function renderService(key) {
     const s = serviceData[key];
     if (!s) return;
+    const bookingLink = document.getElementById('book-service-' + key);
+    if (bookingLink) $('#modalBookService').href = bookingLink.href;
     $('#modalKicker').textContent = s.kicker;
     $('#modalTitle').textContent = s.title;
     $('#modalLead').textContent = s.lead;
